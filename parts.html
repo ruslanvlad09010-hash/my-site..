@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Автозапчасти — Каталог</title>
+
+
+           <button class="cart" onclick="ShowCart()">
+            Корзина <span id="cart-count">0</span>
+            </button>
+            </header>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f3f5;
+    color: #222;
+}
+
+header {
+    background: #151515;
+    color: white;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #ff3b30;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+.hero {
+    background: #252525;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.search {
+    margin-top: 25px;
+    padding: 14px;
+    width: 300px;
+    max-width: 90%;
+    border: none;
+    border-radius: 8px;
+}
+
+.catalog {
+    padding: 40px 8%;
+}
+
+.categories {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.categories button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #222;
+    color: white;
+    cursor: pointer;
+}
+
+.categories button:hover {
+    background: #ff3b30;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.card img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #ff3b30;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.card button {
+    background: #ff3b30;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #d92319;
+}
+
+footer {
+    background: #151515;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AUTO PARTS</h1>
+    <nav>
+        <a href="index (4).html">Главная</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Каталог автозапчастей</h2>
+    <p>Найди необходимые детали для своего автомобиля</p>
+    <input class="search" id="search"
+    type="text" placeholder="Поиск запчастей...">
+</section>
+
+<section class="catalog">
+
+    <h2>Наши товары</h2>
+
+    <div class="categories">
+        <button onclick="filter('all')">Все</button>
+        <button onclick="filter('Двигатель')">Двигатель</button>
+        <button onclick="filter('Тормоза')">Тормоза</button>
+        <button onclick="filter('Фильтры')">Фильтры</button>
+        <button onclick="filter('Подвеска')">Подвеска</button>
+    </div>
+
+    <div class="products" id="products">
+
+        <div class="card" data-category="Двигатель">
+            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=500" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 100 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Тормоза">
+            <img src="i.webp" alt="Тормозная система">
+            <h3>Тормозные диски</h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">18 000 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Фильтры">
+            <img src="BOSCH.jfif" alt="Фильтр">
+            <h3>Масляный фильтр</h3>
+            <p>Для защиты двигателя</p>
+            <div class="price">5 000 ₸</div>
+            <button onclick="buy('Масляный фильтр')">Купить</button>
+        </div>
+
+        <div class="card" data-category="топливный фильтр">
+            <img src="фильтр.jfif" alt="фильтр">
+            <h3>топливный фильтр</h3>
+            <p>Комфортная езда</p>
+            <div class="price">32 000 ₸</div>
+            <button onclick="buy('Амортизаторы')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Подвеска">
+            <img src="набор.jfif" alt="подвеска">
+            <h3>пневмо комплект</h3>
+            <p>Комфортная езда</p>
+            <div class="price">49 000 ₸</div>
+            <button onclick="buy('Амортизаторы')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="поршни.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 30 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="блок.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 70 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="прокладки.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 6 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Тормоза">
+            <img src="шланги.jfif" alt="Тормозная система">
+            <h3>тормозные шланги</h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">10 500 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+         <div class="card" data-category="Тормоза">
+            <img src="супорт.jfif" alt="Тормозная система">
+            <h3>Тормозной супорт </h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">14 000 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Фильтры">
+            <img src="фильтр й.jfif" alt="Фильтр">
+            <h3>Масляный фильтр</h3>
+            <p>Для защиты двигателя</p>
+            <div class="price">4 900 ₸</div>
+            <button onclick="buy('Масляный фильтр')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Фильтры">
+            <img src="ST.jfif" alt="Фильтр">
+            <h3>Масляный фильтр</h3>
+            <p>Для защиты двигателя</p>
+            <div class="price">6 700 ₸</div>
+            <button onclick="buy('Масляный фильтр')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Фильтры">
+            <img src="scp.jfif" alt="Фильтр">
+            <h3>Масляный фильтр</h3>
+            <p>Для защиты двигателя</p>
+            <div class="price">5 000 ₸</div>
+            <button onclick="buy('Масляный фильтр')">Купить</button>
+        </div>
+
+         <div class="card" data-category="Фильтры">
+            <img src="l2.jfif" alt="Фильтры">
+            <h3>топливный фильтр</h3>
+            <p>Комфортная езда</p>
+            <div class="price">1 500 ₸</div>
+            <button onclick="buy('Амортизаторы')">Купить</button>
+        </div>
+
+         <div class="card" data-category="Фильтры">
+            <img src="sst.jfif" alt="Фильтры">
+            <h3>топливный фильтр</h3>
+            <p>Комфортная езда</p>
+            <div class="price"> 2 500 ₸</div>
+            <button onclick="buy('Амортизаторы')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Подвеска">
+            <img src="болон.jfif" alt="Подвеска">
+            <h3>Подвеска</h3>
+            <p>Комфортная езда</p>
+            <div class="price">300 000 ₸</div>
+            <button onclick="buy('Амортизаторы')">Купить</button>
+        </div>
+
+        
+        
+        <div class="card" data-category="подвеска">
+            <img src="болон.jfif" alt="подвеска">
+            <h3>пневмо болоны</h3>
+            <p>Комфортная езда</p>
+            <div class="price"> 49 000 ₸</div>
+            <button onclick="buy('Амортизаторы')">Купить</button>
+        </div>
+
+        <div class="card" data-category="подвеска">
+            <img src="DEMFI.jfif" alt="подвеска">
+            <h3>пневмо болоны</h3>
+            <p>Комфортная езда</p>
+            <div class="price"> 49 000 ₸</div>
+            <button onclick="buy('Амортизаторы')">Купить</button>
+        </div>
+
+         <div class="card" data-category="Двигатель">
+            <img src="кольца.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 5 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+         <div class="card" data-category="Двигатель">
+            <img src="колено.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 35 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+
+         <div class="card" data-category="Двигатель">
+            <img src="коленвал.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 50 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="карзина.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 10 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="клапана.jfif"Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 15 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="коленвал.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 40 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="радиатор.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 25 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="помп.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 2 500 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="потдон 2.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 3 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="акум.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 40 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="ремень генератора.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 1 500 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="грм.jfif" alt="Двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 2 500 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Двигатель">
+            <img src="гофра.jfif" alt="двигатель">
+            <h3>Детали двигателя</h3>
+            <p>Качественные комплектующие</p>
+            <div class="price">от 4 000 ₸</div>
+            <button onclick="buy('Детали двигателя')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Тормоза">
+            <img src="барабан.jfif" alt="Тормозная система">
+            <h3>Тормозной супорт </h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">6 000 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Тормоза">
+            <img src="eee.jfif" alt="Тормозная система">
+            <h3>Тормозной супорт </h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">4 800 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+        
+        <div class="card" data-category="Тормоза">
+            <img src="www.jfif" alt="Тормозная система">
+            <h3>Тормозной супорт </h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">7 000 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Тормоза">
+            <img src="qqq.jfif" alt="Тормозная система">
+            <h3>Тормозной супорт </h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">11 000 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+
+        
+        <div class="card" data-category="Тормоза">
+            <img src="ддд.jfif" alt="Тормозная система">
+            <h3>Тормозной супорт </h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">10 000 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Тормоза">
+            <img src="кирамика.jfif" alt="Тормозная система">
+            <h3>Тормозной супорт </h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">500 000 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+
+        <div class="card" data-category="Тормоза">
+            <img src="aaa.jfif" alt="Тормозная система">
+            <h3>Тормозной супорт </h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">6 000 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+        <div class="card" data-category="Тормоза">
+            <img src="sss.jfif" alt="Тормозная система">
+            <h3>Тормозной супорт </h3>
+            <p>Надёжная тормозная система</p>
+            <div class="price">5 600 ₸</div>
+            <button onclick="buy('Тормозные диски')">Купить</button>
+        </div>
+
+    
+    
+    </div>
+</section>
+
+<footer>
+    © 2026 AUTO PARTS | Магазин автозапчастей
+</footer>
+
+<script>
+function filter(category) {
+    document.querySelectorAll('.card').forEach(card => {
+        card.style.display =
+            category === 'all' ||
+            card.dataset.category === category
+            ? 'block' : 'none';
+    });
+}
+
+document.getElementById('search').addEventListener('input', function() {
+    let value = this.value.toLowerCase();
+
+    document.querySelectorAll('.card').forEach(card => {
+        card.style.display =
+            card.innerText.toLowerCase().includes(value)
+            ? 'block' : 'none';
+    });
+});
+
+function buy(product) {
+    alert('Вы выбрали: ' + product);
+}
+</script>
+
+</body>
+</html>
